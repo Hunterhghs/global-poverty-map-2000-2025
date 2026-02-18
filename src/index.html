@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive world map visualizing global extreme poverty levels by country from 2000 to 2025. Based on World Bank data ($2.15/day poverty line)." />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Global Poverty Map · 2000–2025</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="header">
+      <div class="header-content">
+        <h1>Global Extreme Poverty</h1>
+        <p class="subtitle">Population living below <strong>$2.15/day</strong> (2017 PPP) · <span id="current-year">2000</span></p>
+      </div>
+    </header>
+
+    <main id="map-container">
+      <svg id="map"></svg>
+      <div id="tooltip" class="tooltip" aria-hidden="true">
+        <div class="tooltip-country"></div>
+        <div class="tooltip-rate"></div>
+        <div class="tooltip-year"></div>
+      </div>
+    </main>
+
+    <div id="legend-container">
+      <div id="legend">
+        <div class="legend-title">Poverty Rate (%)</div>
+        <div class="legend-bar"></div>
+        <div class="legend-labels">
+          <span>0%</span>
+          <span>20%</span>
+          <span>40%</span>
+          <span>60%</span>
+          <span>80%+</span>
+        </div>
+      </div>
+    </div>
+
+    <footer id="controls">
+      <div class="controls-inner">
+        <button id="play-btn" class="control-btn" aria-label="Play animation" title="Play / Pause">
+          <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+            <polygon points="6,3 20,12 6,21" />
+          </svg>
+          <svg id="pause-icon" viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style="display:none">
+            <rect x="5" y="3" width="4" height="18" />
+            <rect x="15" y="3" width="4" height="18" />
+          </svg>
+        </button>
+        <div class="slider-container">
+          <input
+            type="range"
+            id="year-slider"
+            min="2000"
+            max="2025"
+            value="2000"
+            step="1"
+            aria-label="Select year"
+          />
+          <div class="slider-ticks">
+            <span>2000</span>
+            <span>2005</span>
+            <span>2010</span>
+            <span>2015</span>
+            <span>2020</span>
+            <span>2025</span>
+          </div>
+        </div>
+      </div>
+      <div class="source-info">
+        Source: <a href="https://data.worldbank.org/indicator/SI.POV.DDAY" target="_blank" rel="noopener">World Bank</a> · SI.POV.DDAY
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
